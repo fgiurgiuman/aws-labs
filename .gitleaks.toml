@@ -1,0 +1,21 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "azure-subscription-id"
+description = "Azure subscription ID"
+regex = '''(?i)(/subscriptions/|subscription(_?id)?["']?\s*[:=]\s*["']?)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'''
+
+[[rules]]
+id = "aws-account-id"
+description = "AWS account ID (12 digits)"
+regex = '''(?:^|[^0-9A-Za-z+/=.-])([0-9]{12})(?:$|[^0-9A-Za-z+/=.-])'''
+secretGroup = 1
+
+[[rules.allowlists]]
+description = "AWS documentation example ID and placeholders"
+regexes = ['''^123456789012$''', '''^0{12}$''']
+
+[[rules.allowlists]]
+description = "Provider files and git-ignored local state"
+paths = ['''\.terraform\.lock\.hcl$''', '''(^|/)\.terraform/''', '''(^|/)terraform\.tfstate(\.backup)?$''']
